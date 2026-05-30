@@ -1,0 +1,43 @@
+# Build
+build/
+[Bb]in/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.obj
+*.log
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.useros
+*.sln.docstates
+*.userprefs
+ipch/
+*.VC.db
+*.VC.opendb
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+CMakeUserPresets.json
+*.cmake
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# DirectXTK temp files
+*.pdb
+*.ilk
