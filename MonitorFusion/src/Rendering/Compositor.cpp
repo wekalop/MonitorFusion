@@ -128,33 +128,14 @@ void Compositor::Composite(ID3D11Texture2D* canvasTexture) {
     // Set up each monitor as a separate render pass with transforms
     const auto& monitors = m_canvas->GetMonitors();
     
-    int renderedCount = 0;
     for (const auto& monitor : monitors) {
-        if (!monitor || !monitor->IsVisible()) {
-            MF_LOG_WARN("Compositor: monitor skip invisible/null");
-            continue;
-        }
+        if (!monitor || !monitor->IsVisible()) continue;
         
         auto frame = monitor->GetCurrentFrame();
-        if (!frame) {
-            MF_LOG_WARN("Compositor: monitor %u frame is null", monitor->GetId());
-            continue;
-        }
-        if (!frame->valid) {
-            MF_LOG_WARN("Compositor: monitor %u frame invalid", monitor->GetId());
-            continue;
-        }
-        if (!frame->texture) {
-            MF_LOG_WARN("Compositor: monitor %u frame texture null", monitor->GetId());
-            continue;
-        }
+        if (!frame || !frame->valid || !frame->texture) continue;
         
         ComPtr<ID3D11ShaderResourceView> monitorSRV = m_device->CreateSRV(frame->texture.Get());
-        if (!monitorSRV) {
-            MF_LOG_WARN("Compositor: monitor %u SRV creation failed", monitor->GetId());
-            continue;
-        }
-        renderedCount++;
+        if (!monitorSRV) continue;
         
         // Calculate render position and scale
         auto [monX, monY] = monitor->GetCanvasPosition();
@@ -214,10 +195,6 @@ void Compositor::Composite(ID3D11Texture2D* canvasTexture) {
         context->PSSetSamplers(0, 1, samplers);
         
         context->Draw(4, 0);
-    }
-    
-    if (renderedCount != static_cast<int>(monitors.size())) {
-        MF_LOG_INFO("Compositor: rendered %d/%zu monitors", renderedCount, monitors.size());
     }
     
     if (m_showGrid) {

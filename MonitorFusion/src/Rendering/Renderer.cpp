@@ -207,15 +207,6 @@ void Renderer::Render(ID3D11Texture2D* source, UINT sourceWidth, UINT sourceHeig
     ID3D11ShaderResourceView* nullSRV = nullptr;
     context->PSSetShaderResources(0, 1, &nullSRV);
     
-    static int frameCounter = 0;
-    if (frameCounter++ % 60 == 0) {
-        D3D11_TEXTURE2D_DESC srcDesc;
-        source->GetDesc(&srcDesc);
-        MF_LOG_INFO("Renderer: frame %d, output %ux%u, canvas %ux%u, viewport %.0fx%.0f", 
-                    frameCounter, srcDesc.Width, srcDesc.Height, sourceWidth, sourceHeight,
-                    backBufferWidth, backBufferHeight);
-    }
-    
     m_device->Present(m_vsync);
 }
 

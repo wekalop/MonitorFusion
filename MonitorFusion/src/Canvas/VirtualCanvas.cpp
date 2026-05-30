@@ -106,12 +106,6 @@ bool VirtualCanvas::Update() {
         auto frame = m_captureManager->GetLatestFrame(static_cast<UINT>(i));
         if (frame && frame->valid) {
             m_monitors[i]->SetFrame(frame);
-        } else {
-            static bool warned[8] = {};
-            if (!warned[i] && i < 8) {
-                warned[i] = true;
-                MF_LOG_WARN("VirtualCanvas: no valid frame for monitor %zu", i);
-            }
         }
     }
     
